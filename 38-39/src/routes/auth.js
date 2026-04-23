@@ -1,12 +1,17 @@
-import { Router } from 'express'
-import * as authController from '../controllers/authController.js'
-import authenticate from '../middleware/authenticate.js'
-import { validate, registerSchema, loginSchema } from '../validators/auth.js'
+import { Router } from 'express';                        // Роутер Express
+import * as authController from '../controllers/authController.js';
+import authenticate from '../middleware/authenticate.js'; // Middleware проверки JWT
+import { validate, registerSchema, loginSchema } from '../validators/auth.js'; // Валидация схем
 
-const router = Router()
+const router = Router();
 
-router.post('/register', validate(registerSchema), authController.register)
-router.post('/login', validate(loginSchema), authController.login)
-router.post('/logout', authenticate, authController.logout)
+// POST /register — регистрация с предварительной валидацией тела запроса
+router.post('/register', validate(registerSchema), authController.register);
 
-export default router
+// POST /login — вход, также с валидацией
+router.post('/login', validate(loginSchema), authController.login);
+
+// POST /logout — выход, только для аутентифицированных пользователей
+router.post('/logout', authenticate, authController.logout);
+
+export default router;

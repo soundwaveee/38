@@ -1,5 +1,6 @@
 import * as roomService from '../services/roomService.js'
 
+// Получить список всех комнат
 export async function getRooms(req, res, next) {
     try {
         const rooms = await roomService.getRooms()
@@ -9,6 +10,7 @@ export async function getRooms(req, res, next) {
     }
 }
 
+// Получить информацию о конкретной комнате по её ID
 export async function getRoomById(req, res, next) {
     try {
         const room = await roomService.getRoomById(req.params.id)
@@ -18,6 +20,7 @@ export async function getRoomById(req, res, next) {
     }
 }
 
+// Создать новую комнату (имя берётся из тела запроса, создатель — из токена)
 export async function createRoom(req, res, next) {
     try {
         const room = await roomService.createRoom(req.body.name, req.user.sub)
@@ -27,15 +30,17 @@ export async function createRoom(req, res, next) {
     }
 }
 
+// Удалить комнату по ID, возвращает 204 No Content при успехе
 export async function deleteRoom(req, res, next) {
     try {
         await roomService.deleteRoom(req.params.id)
-        res.status(204).send()
+        res.status(204).send()  // без тела ответа
     } catch (error) {
         next(error)
     }
 }
 
+// Войти в комнату (текущий пользователь добавляется в участники)
 export async function joinRoom(req, res, next) {
     try {
         await roomService.joinRoom(req.params.id, req.user.sub)
@@ -45,6 +50,7 @@ export async function joinRoom(req, res, next) {
     }
 }
 
+// Покинуть комнату
 export async function leaveRoom(req, res, next) {
     try {
         await roomService.leaveRoom(req.params.id, req.user.sub)
